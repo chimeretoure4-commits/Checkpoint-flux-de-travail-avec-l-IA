@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartes de prix</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pricing {
+  width: 300px;
+  background-color: #fff;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.pricing:hover {
+  transform: translateY(-5px);
+}
+
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 24px;
+  color: green;
+  margin-bottom: 15px;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 15px;
+}
+
+.features li {
+  padding: 6px;
+  border-bottom: 1px solid #eee;
+}
+
+.btn {
+  background: blue;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: darkblue;
+}
+</style>
+</head>
+
+<body>
+
+<div id="pricing-container"></div>
+
+<script>
+function Carte(titre, prix, caracteristiques) {
+  const container = document.getElementById("pricing-container");
+
+  const card = document.createElement("div");
+  card.className = "pricing";
+
+  const title = document.createElement("h2");
+  title.className = "title";
+  title.textContent = titre;
+
+  const price = document.createElement("p");
+  price.className = "price";
+  price.textContent = prix;
+
+  const ul = document.createElement("ul");
+  ul.className = "features";
+
+  caracteristiques.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    ul.appendChild(li);
+  });
+
+  const btn = document.createElement("button");
+  btn.className = "btn";
+  btn.textContent = "Démarrer l'essai";
+  btn.onclick = () => alert("Essai démarré pour " + titre);
+
+  card.appendChild(title);
+  card.appendChild(price);
+  card.appendChild(ul);
+  card.appendChild(btn);
+
+  container.appendChild(card);
+}
+
+// Création dynamique de cartes
+Carte("Forfait de base", "9,99 $/mois", [
+  "1 Go de stockage",
+  "Assistance de base",
+  "Fonctionnalités principales"
+]);
+
+Carte("Forfait Premium", "19,99 $/mois", [
+  "10 Go de stockage",
+  "Assistance prioritaire",
+  "Toutes les fonctionnalités"
+]);
+</script>
+
+</body>
+</html>
